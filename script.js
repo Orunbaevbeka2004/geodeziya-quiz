@@ -1,0 +1,12 @@
+let order=[];let current=0;let answers={};let timeLeft=30*60;let timerId=null;
+const $=id=>document.getElementById(id);
+function shuffle(arr){return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+function show(section){['start','quiz','result'].forEach(id=>$(id).classList.add('hidden'));$(section).classList.remove('hidden');}
+function startQuiz(){order=shuffle([...QUESTIONS]);current=0;answers={};timeLeft=30*60;show('quiz');render();timerId=setInterval(tick,1000);}
+function tick(){timeLeft--;updateTimer();if(timeLeft<=0)finishQuiz();}
+function updateTimer(){let m=Math.floor(timeLeft/60),s=timeLeft%60;$('timer').textContent=`Уақыт: ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+function render(){const q=order[current];$('progress').textContent=`Сұрақ ${current+1} / ${order.length}`;$('barFill').style.width=((current+1)/order.length*100)+'%';$('questionText').textContent=q.question;const opts=$('options');opts.innerHTML='';Object.entries(q.options).forEach(([letter,text])=>{const div=document.createElement('div');div.className='option'+(answers[q.id]===letter?' selected':'');div.innerHTML=`<span class="letter">${letter})</span><span>${text}</span>`;div.onclick=()=>{answers[q.id]=letter;render();};opts.appendChild(div);});$('prevBtn').disabled=current===0;$('nextBtn').textContent=current===order.length-1?'Нәтиже →':'Келесі →';updateTimer();}
+function next(){if(current<order.length-1){current++;render();}else finishQuiz();}
+function prev(){if(current>0){current--;render();}}
+function finishQuiz(){if(timerId)clearInterval(timerId);let correct=order.filter(q=>answers[q.id]===q.answer).length;show('result');$('scoreBox').textContent=`${correct} / ${order.length}`;let pct=Math.round(correct/order.length*100);$('resultText').textContent=pct>=70?'Жақсы нәтиже!':'Қайта қарап шыққан дұрыс.';const review=$('review');review.innerHTML='';order.forEach((q,idx)=>{if(answers[q.id]!==q.answer){const item=document.createElement('div');item.className='reviewItem';item.innerHTML=`<b>${idx+1}. ${q.question}</b><br><span class="wrong">Сенің жауабың: ${answers[q.id]||'таңдалмаған'}</span><br><span class="correct">Дұрыс жауап: ${q.answer}) ${q.options[q.answer]}</span>`;review.appendChild(item);}});if(!review.innerHTML)review.innerHTML='<p class="correct">Барлығы дұрыс!</p>';}
+$('startBtn').onclick=startQuiz;$('nextBtn').onclick=next;$('prevBtn').onclick=prev;$('finishBtn').onclick=()=>{if(confirm('Тесті аяқтайсың ба?'))finishQuiz();};$('restartBtn').onclick=startQuiz;

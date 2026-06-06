@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Геодезия Quiz — 30 сұрақ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start" class="card">
+      <div class="badge">Пробный тест</div>
+      <h1>Геодезия Quiz</h1>
+      <p>30 сұрақ, 30 минут. Сұрақтар кездейсоқ ретпен шығады.</p>
+      <button id="startBtn" class="primary">Тесті бастау</button>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="topbar">
+        <strong id="progress">Сұрақ 1 / 30</strong>
+        <strong id="timer">30:00</strong>
+      </div>
+      <div class="bar"><div id="barFill"></div></div>
+      <h2 id="questionText"></h2>
+      <div id="options" class="options"></div>
+      <div class="actions">
+        <button id="prevBtn" class="secondary">← Артқа</button>
+        <button id="finishBtn" class="danger">Тесті аяқтау</button>
+        <button id="nextBtn" class="primary">Келесі →</button>
+      </div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h1>Нәтиже</h1>
+      <div id="scoreBox" class="score"></div>
+      <p id="resultText"></p>
+      <div class="actions resultActions">
+        <button id="restartBtn" class="primary">Қайта тапсыру</button>
+      </div>
+      <h2>Қателерді талдау</h2>
+      <div id="review"></div>
+    </section>
+  </main>
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
