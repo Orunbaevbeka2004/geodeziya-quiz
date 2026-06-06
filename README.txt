@@ -1,9 +1,10 @@
-Геодезия Quiz сайты
+Геодезия Quizizz-style сайты
 
-Жергілікті ашу: index.html файлын екі рет басыңыз.
+Файлдарды GitHub репозиторийіне жүктеңіз:
+- index.html
+- style.css
+- script.js
+- questions.js
 
-Vercel-ге шығару:
-1) GitHub-та жаңа repository ашыңыз.
-2) Осы папкадағы барлық файлдарды жүктеңіз: index.html, style.css, script.js, questions.js.
-3) Vercel.com -> Add New Project -> GitHub repository таңдаңыз -> Deploy.
-4) Сайт сілтемесі дайын болады.
+Vercel автоматты түрде сайтты жаңартады.
+Сұрақтарды өзгерту үшін questions.js файлын өңдеңіз.
